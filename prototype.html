@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamCKB | Prototype (Stable)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 900: '#0c4a6e', 800: '#075985', 600: '#0284c7', 500: '#0ea5e9', 400: '#38bdf8', 100: '#e0f2fe', 50: '#f0f9ff' },
+                        accent: { 900: '#701a75', 600: '#c026d3', 500: '#d946ef', 400: '#e879f9', 100: '#fae8ff', 50: '#fdf4ff' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .section-hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+                <div class="bg-primary-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <span class="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">TeamCKB</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                <button onclick="showPage('about')" class="hover:text-primary-600 uppercase">About</button>
+                <button onclick="showPage('projects')" class="hover:text-primary-600 uppercase">Projects</button>
+                <button onclick="showPage('volunteers')" class="hover:text-primary-600 uppercase">Volunteers</button>
+                <button onclick="showPage('interns')" class="hover:text-primary-600 uppercase">Interns</button>
+                <button onclick="showPage('apply')" class="hover:text-primary-600 uppercase">Apply</button>
+                <button onclick="showPage('contact')" class="hover:text-primary-600 uppercase">Contact</button>
+                <button onclick="showPage('login')" class="bg-primary-600 text-white px-8 py-2 rounded-full hover:bg-primary-700">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pages Container -->
+    <div id="pages-container">
+        <!-- Home Page -->
+        <div id="page-home" class="page-content animate-fade-in">
+            <section class="h-screen flex items-center justify-center bg-gradient-to-br from-primary-900 to-accent-900 text-white text-center px-4">
+                <div class="max-w-4xl">
+                    <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight">Empowering Youth,<br/><span class="text-primary-400">Transforming Lives.</span></h1>
+                    <p class="text-xl md:text-2xl opacity-80 mb-12 font-light">Join TeamCKB in building a sustainable future through community service and youth development.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-6">
+                        <button onclick="showPage('apply')" class="bg-white text-primary-900 px-10 py-4 rounded-full font-bold text-lg hover:bg-primary-50">Join as Volunteer</button>
+                        <button onclick="showPage('about')" class="border-2 border-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white/10">Our Story</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-24 max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <div class="bg-white p-12 rounded-[40px] shadow-xl shadow-gray-200 border border-gray-100">
+                        <h3 class="text-6xl font-black text-gray-900 mb-4">500+</h3>
+                        <p class="text-gray-400 uppercase tracking-widest font-bold text-sm">Active Volunteers</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-[40px] shadow-xl shadow-gray-200 border border-gray-100">
+                        <h3 class="text-6xl font-black text-gray-900 mb-4">50+</h3>
+                        <p class="text-gray-400 uppercase tracking-widest font-bold text-sm">Social Projects</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-[40px] shadow-xl shadow-gray-200 border border-gray-100">
+                        <h3 class="text-6xl font-black text-gray-900 mb-4">10k+</h3>
+                        <p class="text-gray-400 uppercase tracking-widest font-bold text-sm">Lives Impacted</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Generic Placeholder for other pages -->
+        <div id="page-placeholder" class="page-content section-hidden pt-40 px-4 min-h-screen">
+            <div class="max-w-4xl mx-auto bg-white p-16 rounded-[50px] shadow-2xl text-center">
+                <h2 id="placeholder-title" class="text-5xl font-black mb-6 capitalize text-gray-900">Page</h2>
+                <p class="text-xl text-gray-500 mb-12">The full version of this page is available in the main React application after running "npm run dev". This is a stable prototype.</p>
+                <button onclick="showPage('home')" class="bg-primary-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-primary-700 shadow-lg shadow-primary-500/30">Back to Overview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-24 text-center mt-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">TeamCKB</h2>
+            <p class="opacity-50 text-sm max-w-md mx-auto mb-10">Building a brighter future through collaborative community service and youth empowerment.</p>
+            <div class="pt-10 border-t border-white/10 opacity-30 text-xs">
+                © 2024 TeamCKB. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('section-hidden'));
+            
+            if (pageId === 'home') {
+                document.getElementById('page-home').classList.remove('section-hidden');
+            } else {
+                document.getElementById('page-placeholder').classList.remove('section-hidden');
+                document.getElementById('placeholder-title').innerText = pageId + ' Page';
+            }
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
